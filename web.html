@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saging Crunch | Banana Fritters, Fried Fresh</title>
+<meta name="description" content="Crispy banana fritters in three flavors: normal, ube and langka. Message us on Facebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grape:#2a1745; --gold:#f7c948;
+  --bg:#fff7da; --ink:#2b1b0e; --accent:#e8a317; --crustc:#d9861f; --chunk:#fff1b3; --glow:#ffe38a;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+body[data-flavor="ube"]{
+  --bg:#efe4fb; --ink:#26123f; --accent:#7b44c4; --crustc:#8a55c9; --chunk:#d9b8f5; --glow:#c9a2ef;
+}
+body[data-flavor="langka"]{
+  --bg:#f6f1c9; --ink:#2f2a0a; --accent:#8a8f12; --crustc:#d9a52b; --chunk:#fff1b3; --glow:#e6dc7a;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .7s var(--ease),color .5s}
+h1,h2,h3,.logo{font-family:'Bagel Fat One','DM Sans',sans-serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.logo{font-size:1.5rem;text-decoration:none}.logo span{color:var(--accent);transition:color .5s}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{text-decoration:none;font-weight:500}
+.nav nav a:not(.pill):hover{color:var(--accent)}
+.pill{background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:99px;transition:transform .3s var(--ease)}
+.pill:hover{transform:scale(1.07)}
+@media(max-width:640px){.nav nav a:not(.pill){display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;padding:110px clamp(16px,5vw,72px) 60px;overflow:hidden}
+.hero h1{font-size:clamp(2.8rem,7vw,6rem);letter-spacing:-.01em}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(3deg);animation:pop .8s var(--ease) forwards}
+.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}.hero h1 span:nth-child(4){animation-delay:.36s}
+@keyframes pop{to{opacity:1;transform:none}}
+.hero p{max-width:34ch;margin:22px 0 30px;font-size:1.15rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 1rem 'DM Sans',sans-serif;text-decoration:none;background:var(--accent);color:#fff;padding:14px 26px;border-radius:99px;transition:transform .3s var(--ease),box-shadow .3s,background .5s;box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+.hero-stage{position:relative;height:min(70vw,520px);display:grid;place-items:center}
+.sun{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);animation:breathe 5s ease-in-out infinite;transition:background .7s}
+@keyframes breathe{50%{transform:scale(1.12)}}
+
+/* logo image in hero */
+.hero-logo{width:min(88%,460px);position:relative;z-index:2;filter:drop-shadow(0 26px 22px rgba(0,0,0,.25));animation:float 4.5s ease-in-out infinite;cursor:pointer}
+@keyframes float{50%{transform:translateY(-16px) rotate(-3deg)}}
+
+.oil{position:absolute;inset:auto 0 0;height:100px;pointer-events:none}
+.bub{position:absolute;bottom:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 80%,#fff);background:color-mix(in srgb,var(--accent) 25%,transparent);animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-300px) scale(.4);opacity:0}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta{justify-content:center}}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--bg);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:0 -2vw;transition:background .5s,color .5s}
+.track{display:flex;gap:48px;width:max-content;animation:slide 26s linear infinite;font-family:'Bagel Fat One';font-size:1.5rem}
+.track span::after{content:"•";margin-left:48px;color:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:clamp(70px,10vw,130px) clamp(16px,6vw,90px)}
+.sec h2{font-size:clamp(2.2rem,5vw,4rem)}
+.lead{margin:12px 0 40px;font-size:1.1rem;opacity:.8}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.flavors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;max-width:1000px}
+.flv{font:inherit;color:inherit;text-align:left;cursor:pointer;background:rgba(255,255,255,.55);border:3px solid transparent;border-radius:36px 12px 36px 12px;padding:24px;transition:transform .4s var(--ease),border-color .3s,background .3s}
+.flv:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.flv.active{border-color:var(--accent);background:rgba(255,255,255,.9)}
+.flv h3{font-size:1.7rem;margin:12px 0 6px}
+.flv .fritter{max-width:220px}
+
+.dark{background:var(--grape);color:#fff}
+.ing{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.ing li{font-family:'Bagel Fat One';font-size:1.4rem;padding:12px 26px;border-radius:99px;border:2px solid rgba(255,255,255,.35);cursor:pointer;transition:all .3s var(--ease)}
+.ing li:hover,.ing li.on{background:var(--gold);color:var(--grape);border-color:var(--gold);transform:rotate(-3deg) scale(1.06)}
+.ing-note{margin-top:30px;max-width:46ch;font-size:1.2rem;min-height:3.2em}
+
+.steps{list-style:none;padding:0;max-width:640px;counter-reset:s;margin-top:34px;border-left:4px dashed var(--accent);padding-left:34px}
+.steps li{counter-increment:s;position:relative;margin-bottom:32px;font-size:1.1rem}
+.steps li::before{content:counter(s);position:absolute;left:-60px;top:-4px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:'Bagel Fat One'}
+
+.contact{text-align:center;background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
+.contact .lead{margin-inline:auto}
+
+footer{padding:40px;text-align:center;background:var(--ink);color:var(--bg)}
+footer a{display:inline-block;margin-top:8px;font-weight:700}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.hero h1 span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-flavor="original">
+
+<!-- Fritter drawing, reused everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fritter" viewBox="0 0 300 220">
+      <path class="f-crust" d="M38 118C20 80 58 28 112 26c30-1 42 14 74 8 44-8 90 16 96 62 5 40-22 58-40 74-26 24-70 20-98 14-34-7-60-2-80-26-10-12-18-22-26-40z"/>
+      <path class="f-glow" d="M70 90c10-28 44-44 78-40 26 3 44 14 70 8-20-14-48-16-76-20-34-5-66 14-72 52z"/>
+      <circle class="f-chunk" cx="120" cy="98" r="24"/><circle class="f-chunk" cx="190" cy="132" r="21"/><circle class="f-chunk" cx="100" cy="160" r="16"/>
+      <!-- langka (jackfruit) bits, only shown in the Langka flavor -->
+      <g class="f-bit">
+        <ellipse cx="156" cy="112" rx="11" ry="7" transform="rotate(-25 156 112)"/>
+        <ellipse cx="214" cy="104" rx="10" ry="6" transform="rotate(20 214 104)"/>
+        <ellipse cx="82" cy="110" rx="9" ry="6" transform="rotate(-10 82 110)"/>
+        <ellipse cx="146" cy="168" rx="11" ry="7" transform="rotate(30 146 168)"/>
+        <ellipse cx="232" cy="156" rx="9" ry="6" transform="rotate(-30 232 156)"/>
+        <ellipse cx="128" cy="60" rx="9" ry="6" transform="rotate(15 128 60)"/>
+      </g>
+      <circle class="f-dot" cx="150" cy="70" r="4"/><circle class="f-dot" cx="226" cy="96" r="5"/><circle class="f-dot" cx="72" cy="128" r="4"/><circle class="f-dot" cx="170" cy="190" r="5"/><circle class="f-dot" cx="238" cy="130" r="4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a href="#top" class="logo">Saging<span>Crunch</span></a>
+  <nav>
+    <a href="#flavors">Flavors</a><a href="#ingredients">Ingredients</a><a href="#process">Process</a>
+    <a href="#contact" class="pill">Message us</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <h1><span>Banana</span> <span>fritters,</span> <span>fried</span> <span>fresh.</span></h1>
+    <p>Ripe saging in a light, crisp batter. Pick normal, ube or langka.</p>
+    <div class="cta">
+      <a href="#flavors" class="btn">See the flavors</a>
+      <a class="btn ghost" href="https://www.facebook.com/YOUR.PAGE" target="_blank" rel="noopener" data-fb>Message us on Facebook</a>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <div class="sun"></div>
+    <img class="hero-logo" id="heroFritter" src="logo1.png" alt="Saging Crunch logo — crispy banana fritters">
+    <div class="oil" id="oil"></div>
+  </div>
+</section>
+
+<section class="marquee" aria-hidden="true">
+  <div class="track"><span>Crispy outside</span><span>Soft banana inside</span><span>Ube flavor</span><span>Langka bits</span><span>Fried fresh</span>
+  <span>Crispy outside</span><span>Soft banana inside</span><span>Ube flavor</span><span>Langka bits</span><span>Fried fresh</span></div>
+</section>
+
+<section id="flavors" class="sec">
+  <h2>Pick your flavor</h2>
+  <p class="lead">Tap a flavor. The whole page changes with it.</p>
+  <div class="flavors">
+    <button class="flv active" data-pick="original" aria-pressed="true">
+      <svg class="fritter og"><use href="#fritter"/></svg>
+      <h3>Normal</h3>
+      <p>The classic. Golden, crispy batter around sweet ripe banana.</p>
+    </button>
+    <button class="flv" data-pick="ube" aria-pressed="false">
+      <svg class="fritter ube"><use href="#fritter"/></svg>
+      <h3>Ube</h3>
+      <p>Ube-flavored batter with a purple crumb and a mellow, vanilla-like sweetness.</p>
+    </button>
+    <button class="flv" data-pick="langka" aria-pressed="false">
+      <svg class="fritter lk"><use href="#fritter"/></svg>
+      <h3>Langka</h3>
+      <p>Banana with small, chewy bits of fragrant jackfruit folded in.</p>
+    </button>
+  </div>
+</section>
+
+<section id="ingredients" class="sec dark">
+  <h2>What goes in</h2>
+  <p class="lead">Eight simple things. Tap one to see what it does.</p>
+  <ul class="ing" id="ing">
+    <li tabindex="0" data-t="Soft, sweet and the star of the show. We use ripe saba.">Banana</li>
+    <li tabindex="0" data-t="Forms the batter base that turns crisp when fried.">Flour</li>
+    <li tabindex="0" data-t="Sweetens the batter and helps it brown.">Sugar</li>
+    <li tabindex="0" data-t="A small pinch makes the sweetness taste fuller.">Salt</li>
+    <li tabindex="0" data-t="Makes the batter puff up so it turns out light and crispy.">Baking powder</li>
+    <li tabindex="0" data-t="Hot cooking oil gives the crunchy, golden shell.">Cooking oil</li>
+    <li tabindex="0" data-t="Adds the purple color and nutty-sweet taste in the Ube flavor.">Ube flavor</li>
+    <li tabindex="0" data-t="Langka (jackfruit) adds chewy, fragrant pieces in the Langka flavor.">Langka</li>
+  </ul>
+  <p class="ing-note" id="ingNote" aria-live="polite">Batter base: flour, sugar, salt and baking powder, mixed with water.</p>
+</section>
+
+<section id="process" class="sec">
+  <h2>From banana to bite</h2>
+  <ol class="steps">
+    <li><b>Step one.</b> Replace this with your first step.</li>
+    <li><b>Step two.</b> Replace this with your second step.</li>
+    <li><b>Step three.</b> Replace this with your third step.</li>
+    <li><b>Step four.</b> Replace this with your last step.</li>
+  </ol>
+</section>
+
+<section id="contact" class="sec contact">
+  <h2>Want some?</h2>
+  <p class="lead">Message us on Facebook and tell us your flavor.</p>
+  <a class="btn" href="https://www.facebook.com/YOUR.PAGE" target="_blank" rel="noopener" data-fb>Message us on Facebook</a>
+</section>
+</main>
+
+<footer>
+  <p>Saging Crunch. A school project, made with love.</p>
+  <a href="https://www.facebook.com/YOUR.PAGE" target="_blank" rel="noopener" data-fb>Find us on Facebook</a>
+</footer>
+
+<script>
+// ====== EDIT THIS ======
+const FACEBOOK_URL = "https://www.facebook.com/YOUR.PAGE";
+// =======================
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Facebook links
+$$("[data-fb]").forEach(a => a.href = FACEBOOK_URL);
+
+// Hot-oil bubbles
+const oil = $("#oil");
+function bubble() {
+  const b = document.createElement("i");
+  b.className = "bub";
+  const s = 6 + Math.random() * 16;
+  b.style.cssText = `width:${s}px;height:${s}px;left:${10 + Math.random() * 80}%;animation-duration:${2 + Math.random() * 2.5}s`;
+  oil.appendChild(b);
+  setTimeout(() => b.remove(), 4600);
+}
+setInterval(bubble, 260);
+
+// Hero logo: tilt toward the pointer, spin on click
+const hero = $("#heroFritter");
+$(".hero-stage").addEventListener("pointermove", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  hero.style.translate = `${x * 24}px ${y * 18}px`;
+});
+hero.addEventListener("click", () => {
+  hero.animate([{ transform: "rotate(0) scale(1)" }, { transform: "rotate(360deg) scale(1.15)" }, { transform: "rotate(360deg) scale(1)" }], { duration: 800, easing: "cubic-bezier(.2,.8,.2,1)" });
+});
+
+// Flavor picker (normal / ube / langka)
+const pick = f => {
+  document.body.dataset.flavor = f;
+  $$(".flv").forEach(b => {
+    const on = b.dataset.pick === f;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on);
+  });
+};
+$$(".flv").forEach(b => b.addEventListener("click", () => pick(b.dataset.pick)));
+
+// Ingredients
+const note = $("#ingNote");
+$$("#ing li").forEach(li => {
+  const show = () => {
+    $$("#ing li").forEach(x => x.classList.remove("on"));
+    li.classList.add("on");
+    note.textContent = li.dataset.t;
+  };
+  li.addEventListener("click", show);
+  li.addEventListener("keydown", e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), show()));
+});
+
+// Scroll reveal
+$$(".sec h2, .lead, .flv, .steps li").forEach(el => el.classList.add("reveal"));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .15 });
+$$(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
